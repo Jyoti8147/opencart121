@@ -1,0 +1,11 @@
+package Day1;
+import org.openqa.selenium.chrome.ChromeDriver;
+public class Selenium {
+  
+	public static void main(String[] args) {
+		
+		ChromeDriver Driver = new ChromeDriver();
+		System.out.println("Testing....");
+	}
+	
+}

@@ -1,0 +1,44 @@
+package com.example;
+ 
+import java.io.IOException;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import javax.servlet.ServletException;
+import javax.servlet.http.HttpServlet;
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
+ 
+public class LoadEmployeeServlet extends HttpServlet {
+ 
+    @Override
+    protected void doGet(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+ 
+        List<Map<String, String>> employees = new ArrayList<>();
+ 
+        try (Connection conn = DBUtil.getConnection()) {
+            String sql = "SELECT employeeid, employeename FROM users";
+            PreparedStatement ps = conn.prepareStatement(sql);
+            ResultSet rs = ps.executeQuery();
+ 
+            while (rs.next()) {
+                Map<String, String> emp = new HashMap<>();
+                emp.put("id", rs.getString("employeeid"));
+                emp.put("name", rs.getString("employeename"));
+                employees.add(emp);
+            }
+        } catch (Exception e) {
+            throw new ServletException("Error loading employees", e);
+        }
+ 
+        // Send employee list to JSP
+        request.setAttribute("employees", employees);
+        request.getRequestDispatcher("add_edit.jsp").forward(request, response);
+    }
+}
+ 

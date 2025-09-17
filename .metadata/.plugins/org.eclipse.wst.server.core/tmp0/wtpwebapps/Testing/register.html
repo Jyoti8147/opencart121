@@ -1,0 +1,70 @@
+ <!DOCTYPE html>
+<html>
+<head>
+    <title>Create Account</title>
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #f4f4f4;
+            text-align: center;
+            padding-top: 100px;
+        }
+        form {
+            background: white;
+            display: inline-block;
+            padding: 20px;
+            border-radius: 5px;
+            box-shadow: 0px 0px 10px #aaa;
+            margin-bottom: 15px;
+        }
+        input {
+            margin: 10px 0;
+            padding: 8px;
+            width: 200px;
+        }
+        button {
+            background-color: #007bff;
+            color: white;
+            padding: 8px 16px;
+            border: none;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        .secondary-btn {
+            background-color: #6c757d;
+        }
+        .secondary-btn:hover {
+            background-color: #5a6268;
+        }
+    </style>
+    <script>
+       function validatePassword(event) {
+           var pwd = document.getElementById("password").value;
+           if (pwd.length !== 8) {
+               alert("Password must be exactly 8 characters long!");
+               return false; // stop form submission
+           }
+           return true;
+       }
+</script>
+</head>
+<body>
+    <h2>Create Account</h2>
+ 
+    <!-- Registration Form -->
+    <form action="RegisterServlet" method="post">
+        <input type="text" name="employeename" placeholder="Enter employeename" required><br>
+         <input type="text" name="employeeid" placeholder="Enter employeeid" required><br>
+        <input type="password" id="password" name="password" placeholder="Password " required><br>
+        <button type="submit">Register</button>
+    </form>
+ <br>
+    <!-- Back to Login -->
+    <form action="login.html" method="get">
+        <button type="submit" class="secondary-btn">Back to Login</button>
+    </form>
+</body>
+</html>
+ 
